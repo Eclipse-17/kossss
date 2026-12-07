@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Entropy-TOPSIS Calculator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="24aa6968c24b5b2b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric': '#2563EB',
+        'cyan-accent': '#06B6D4',
+        'violet-accent': '#9D76F8',
+        'benefit': '#10B981',
+        'cost': '#FB7185',
+        'warning': '#F59E0B',
+        'light-primary': '#0A1128',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#141A32',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#00687A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ACEDFF',
+        'light-on-tertiary-container': '#001F26',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6FB',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E8EEF7',
+        'light-surface-container-high': '#DCE4F0',
+        'light-surface-container-highest': '#CFD9E8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#BFC5E4',
+        'light-shadow': '#0A1128',
+        'light-scrim': '#000000',
+        'dark-primary': '#BFC5E4',
+        'dark-on-primary': '#141A32',
+        'dark-primary-container': '#141A32',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#618BFF',
+        'dark-on-secondary': '#00174B',
+        'dark-secondary-container': '#003EA8',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#4CD7F6',
+        'dark-on-tertiary': '#001F26',
+        'dark-tertiary-container': '#003640',
+        'dark-on-tertiary-container': '#ACEDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#070B19',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0A1128',
+        'dark-surface-dim': '#060914',
+        'dark-surface-bright': '#1E294B',
+        'dark-surface-container-lowest': '#080D1F',
+        'dark-surface-container-low': '#0F1733',
+        'dark-surface-container': '#141E40',
+        'dark-surface-container-high': '#1B264F',
+        'dark-surface-container-highest': '#243161',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#1E294B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#26335D',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '280ms',
+        'surface-enter': '350ms',
+        'ambient-float': '6000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+        'ambient-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'ambient-float': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotateX(12deg) rotateY(-12deg); }
+      50% { transform: translateY(-14px) rotateX(20deg) rotateY(16deg); }
+    }
+    @keyframes orbitSpin {
+      0% { transform: rotateZ(0deg) rotateX(65deg); }
+      100% { transform: rotateZ(360deg) rotateX(65deg); }
+    }
+    @keyframes particleDrift {
+      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.35; }
+      50% { transform: translateY(-22px) translateX(10px); opacity: 0.75; }
+    }
+    .animate-float-3d { animation: floatSlow 7s ease-in-out infinite; transform-style: preserve-3d; }
+    .animate-orbit { animation: orbitSpin 18s linear infinite; transform-style: preserve-3d; }
+    .animate-particle { animation: particleDrift 6s ease-in-out infinite; }
+    .tilt-card { transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease; transform-style: preserve-3d; }
+    .tilt-card:hover { transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-4px); }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-3d, .animate-orbit, .animate-particle { animation: none; }
+      .tilt-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-cyan-accent/30">
+  <div class="relative min-h-screen flex overflow-x-hidden">
+    <!-- Ambient Atmospheric Background -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-electric/15 blur-3xl"></div>
+      <div class="absolute top-1/3 right-0 w-96 h-96 rounded-full bg-cyan-accent/10 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-violet-accent/15 blur-3xl"></div>
+    </div>
+
+    <!-- Collapsible Sidebar -->
+    <aside id="app-sidebar" class="relative z-20 hidden lg:flex flex-col w-64 shrink-0 min-h-screen bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 backdrop-blur-xl border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-md justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm px-2 py-1">
+          <div class="w-10 h-10 rounded-DEFAULT bg-electric flex items-center justify-center shadow-lg shadow-electric/30 shrink-0">
+            <span class="material-symbols-outlined text-light-on-primary text-title-lg" aria-hidden="true">deployed_code</span>
+          </div>
+          <div class="min-w-0">
+            <span data-design-text-token="title-md" class="block font-headline text-title-md font-bold text-light-on-surface dark:text-dark-on-surface leading-tight">Entropy-TOPSIS</span>
+            <span data-design-text-token="body-sm" class="block font-mono text-body-sm text-cyan-accent">Calculator v2.4</span>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Navigasi Utama" class="flex flex-col gap-1.5">
+          <a href="../dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT bg-electric/15 border border-electric/40 text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-cyan-accent text-title-lg" aria-hidden="true">space_dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../input-data/InputData.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_edit</span>
+            <span data-design-text-token="label-lg">Input Data</span>
+          </a>
+          <a href="../entropy-calculation/EntropyCalculation.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">functions</span>
+            <span data-design-text-token="label-lg">Entropy</span>
+          </a>
+          <a href="../topsis-calculation/TopsisCalculation.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">TOPSIS</span>
+          </a>
+          <a href="../results-ranking/ResultsRanking.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">leaderboard</span>
+            <span data-design-text-token="label-lg">Results</span>
+          </a>
+          <a href="../guide-about/GuideAbout.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Guide</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Engine Status -->
+      <div class="p-3 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-2 mb-1">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Engine Ready" class="inline-block w-2.5 h-2.5 rounded-full bg-benefit"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">MCDM Engine Siap</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Siap terhubung ke API FastAPI.</p>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="relative z-10 flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-lowest/80 backdrop-blur-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Entropy-TOPSIS Calculator</span>
+            <span class="material-symbols-outlined text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-cyan-accent">Dashboard</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-dataset" data-component-type="badge" data-component-variant="status" role="status" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-accent/15 border border-cyan-accent/40 text-cyan-accent">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">dataset</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Dataset: Evaluasi Server Cloud</span>
+          </span>
+
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ubah tema gelap atau terang" class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:border-cyan-accent hover:text-cyan-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+            <span id="theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Hero Section with 3D Mathematical Visualization -->
+        <section class="relative overflow-hidden rounded-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg lg:p-gutter-xl shadow-2xl shadow-dark-shadow/30">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-electric/15 border border-electric/40 text-cyan-accent">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Multi-Criteria Decision Analysis</span>
+              </div>
+
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                Perhitungan Keputusan Lebih Terstruktur.
+              </h1>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+                Platform kalkulator matematis Entropy-TOPSIS untuk menghitung bobot kriteria secara objektif dari entropi informasi dan menentukan peringkat alternatif terbaik berdasarkan jarak solusi ideal positif dan negatif.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+                <a href="../input-data/InputData.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-electric text-light-on-primary font-label transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-electric/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Mulai Perhitungan</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="../guide-about/GuideAbout.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label transition-transform duration-state-change ease-state-change hover:border-cyan-accent active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Pelajari Metode</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 3D Mathematical Visualization -->
+            <div class="lg:col-span-5 flex items-center justify-center">
+              <div class="relative w-full max-w-sm aspect-square flex items-center justify-center">
+                <!-- Orbiting 3D Rings -->
+                <div aria-hidden="true" class="animate-orbit absolute inset-4 rounded-full border border-cyan-accent/40"></div>
+                <div aria-hidden="true" class="animate-orbit absolute inset-10 rounded-full border border-violet-accent/40" style="animation-direction: reverse; animation-duration: 14s;"></div>
+
+                <!-- Central 3D Floating Cube / Matrix Node -->
+                <div class="animate-float-3d relative z-10 w-56 p-gutter-lg rounded-xl bg-light-surface-container-high/90 dark:bg-dark-surface-container-high/85 backdrop-blur-xl border border-cyan-accent/50 shadow-2xl shadow-cyan-accent/20 flex flex-col gap-3">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-mono text-label-md text-cyan-accent">A⁺ Ideal Vector</span>
+                    <span class="material-symbols-outlined text-violet-accent text-title-md" aria-hidden="true">3d_rotation</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 font-mono text-body-sm tabular-nums text-center">
+                    <div class="p-2 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">0.412</div>
+                    <div class="p-2 rounded-sm bg-cyan-accent/15 border border-cyan-accent/40 text-cyan-accent">0.894</div>
+                    <div class="p-2 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">0.271</div>
+                    <div class="p-2 rounded-sm bg-violet-accent/15 border border-violet-accent/40 text-light-on-surface dark:text-dark-on-surface">0.635</div>
+                    <div class="p-2 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">0.502</div>
+                    <div class="p-2 rounded-sm bg-benefit/15 border border-benefit/40 text-benefit">0.941</div>
+                  </div>
+                  <div class="flex items-center justify-between pt-1 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Skor V₁ Tertinggi</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md font-bold text-benefit tabular-nums">0.9187</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Animated Statistics Cards -->
+        <section aria-label="Ringkasan Metrik">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="tilt-card h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant dark:border-dark-outline-variant shadow-lg flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Alternatif Aktif</span>
+                <span class="material-symbols-outlined text-cyan-accent text-title-lg" aria-hidden="true">layers</span>
+              </div>
+              <p data-design-text-token="headline-lg" class="font-mono text-headline-lg font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums">4</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Node Alpha s/d Delta</span>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="tilt-card h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant dark:border-dark-outline-variant shadow-lg flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Kriteria Evaluasi</span>
+                <span class="material-symbols-outlined text-violet-accent text-title-lg" aria-hidden="true">tune</span>
+              </div>
+              <p data-design-text-token="headline-lg" class="font-mono text-headline-lg font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums">4</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2 Benefit • 2 Cost</span>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="tilt-card h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant dark:border-dark-outline-variant shadow-lg flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Bobot Tertinggi (Wj)</span>
+                <span class="material-symbols-outlined text-electric text-title-lg" aria-hidden="true">balance</span>
+              </div>
+              <p data-design-text-token="headline-lg" class="font-mono text-headline-lg font-bold text-cyan-accent tabular-nums">0.5998</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">C2: Latensi (ms)</span>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="tilt-card h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant dark:border-dark-outline-variant shadow-lg flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Peringkat #1 (Vi)</span>
+                <span class="material-symbols-outlined text-benefit text-title-lg" aria-hidden="true">emoji_events</span>
+              </div>
+              <p data-design-text-token="headline-lg" class="font-mono text-headline-lg font-bold text-benefit tabular-nums">0.9187</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Node Gamma (A3)</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- Visual Workflow & 3D Relationship Diagram -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="lg:col-span-7 p-gutter-lg rounded-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Alur Perhitungan Matematis</h2>
+              <span data-design-text-token="label-md" class="font-mono text-label-md text-cyan-accent">4 Tahap Terstruktur</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+              <a href="../input-data/InputData.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="tilt-card h-full p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high/60 border border-light-outline-variant dark:border-dark-outline-variant hover:border-cyan-accent flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md text-cyan-accent">Tahap 1</span>
+                  <span class="material-symbols-outlined text-cyan-accent text-title-md" aria-hidden="true">table_edit</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Input Data</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Susun matriks keputusan Xᵢⱼ beserta tipe Benefit atau Cost.</p>
+              </a>
+
+              <a href="../entropy-calculation/EntropyCalculation.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="tilt-card h-full p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high/60 border border-light-outline-variant dark:border-dark-outline-variant hover:border-cyan-accent flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md text-cyan-accent">Tahap 2</span>
+                  <span class="material-symbols-outlined text-cyan-accent text-title-md" aria-hidden="true">functions</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Perhitungan Entropy</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Hitung proporsi Pᵢⱼ, entropi Eⱼ, dispersi Dⱼ, dan bobot Wⱼ.</p>
+              </a>
+
+              <a href="../topsis-calculation/TopsisCalculation.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="tilt-card h-full p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high/60 border border-light-outline-variant dark:border-dark-outline-variant hover:border-violet-accent flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md text-violet-accent">Tahap 3</span>
+                  <span class="material-symbols-outlined text-violet-accent text-title-md" aria-hidden="true">hub</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Perhitungan TOPSIS</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Normalisasi Euclidean, matriks terbobot, A⁺/A⁻, dan jarak D⁺/D⁻.</p>
+              </a>
+
+              <a href="../results-ranking/ResultsRanking.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="tilt-card h-full p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high/60 border border-light-outline-variant dark:border-dark-outline-variant hover:border-benefit flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md text-benefit">Tahap 4</span>
+                  <span class="material-symbols-outlined text-benefit text-title-md" aria-hidden="true">leaderboard</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Hasil Perankingan</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Visualisasi skor preferensi Vᵢ dan peringkat alternatif optimal.</p>
+              </a>
+            </div>
+          </div>
+
+          <!-- 3D Relationship Visualization: Data -> Criteria -> Ranking -->
+          <div class="lg:col-span-5 p-gutter-lg rounded-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Relasi Data, Kriteria &amp; Ranking</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Proyeksi ruang keputusan 3 dimensi menuju solusi ideal positif.</p>
+            </div>
+
+            <div class="relative flex-1 min-h-56 flex items-center justify-center rounded-lg bg-light-surface-container dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md overflow-hidden">
+              <svg viewBox="0 0 320 200" class="w-full h-full max-h-52" role="img" aria-label="Diagram 3D hubungan antara Data Matriks, Bobot Kriteria Entropy, dan Peringkat TOPSIS">
+                <defs>
+                  <linearGradient id="flowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#2563EB"></stop>
+                    <stop offset="50%" stop-color="#06B6D4"></stop>
+                    <stop offset="100%" stop-color="#9D76F8"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- 3D Isometric Grid Lines -->
+                <path d="M 30 150 L 160 185 L 290 150 L 160 115 Z" fill="none" stroke="currentColor" class="text-light-outline-variant dark:text-dark-outline-variant" stroke-width="1" stroke-dasharray="4 4"></path>
+                <!-- Connecting Bezier Curves -->
+                <path d="M 65 110 C 110 60, 130 60, 160 95" fill="none" stroke="url(#flowGrad)" stroke-width="2.5"></path>
+                <path d="M 160 95 C 195 125, 220 125, 255 75" fill="none" stroke="url(#flowGrad)" stroke-width="2.5"></path>
+                <!-- Node 1: Data -->
+                <g transform="translate(65, 110)">
+                  <circle r="22" fill="#2563EB" fill-opacity="0.2" stroke="#2563EB" stroke-width="2"></circle>
+                  <text y="4" text-anchor="middle" fill="currentColor" class="font-mono text-label-md fill-light-on-surface dark:fill-dark-on-surface">Xᵢⱼ</text>
+                  <text y="38" text-anchor="middle" fill="currentColor" class="font-label text-body-sm fill-light-on-surface-variant dark:fill-dark-on-surface-variant">Matriks</text>
+                </g>
+                <!-- Node 2: Criteria Weights -->
+                <g transform="translate(160, 95)">
+                  <circle r="24" fill="#06B6D4" fill-opacity="0.2" stroke="#06B6D4" stroke-width="2"></circle>
+                  <text y="4" text-anchor="middle" fill="currentColor" class="font-mono text-label-md fill-light-on-surface dark:fill-dark-on-surface">Wⱼ</text>
+                  <text y="40" text-anchor="middle" fill="currentColor" class="font-label text-body-sm fill-light-on-surface-variant dark:fill-dark-on-surface-variant">Entropy</text>
+                </g>
+                <!-- Node 3: Ranking -->
+                <g transform="translate(255, 75)">
+                  <circle r="26" fill="#10B981" fill-opacity="0.2" stroke="#10B981" stroke-width="2"></circle>
+                  <text y="4" text-anchor="middle" fill="currentColor" class="font-mono text-label-md fill-light-on-surface dark:fill-dark-on-surface">Vᵢ</text>
+                  <text y="42" text-anchor="middle" fill="currentColor" class="font-label text-body-sm fill-light-on-surface-variant dark:fill-dark-on-surface-variant">Ranking</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-design-text-token="body-sm">Objektivitas Bobot: 100%</span>
+              <span data-design-text-token="body-sm" class="font-mono text-cyan-accent">A⁺ → A⁻ Euclidean</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      try {
+        const saved = localStorage.getItem('et-theme');
+        if (saved === 'light') {
+          html.classList.remove('dark');
+          if (themeIcon) themeIcon.textContent = 'dark_mode';
+        }
+      } catch (e) {}
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const isDark = html.classList.toggle('dark');
+          if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+          try { localStorage.setItem('et-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

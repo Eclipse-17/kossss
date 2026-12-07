@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide &amp; About — Entropy-TOPSIS Calculator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="24aa6968c24b5b2b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric': '#2563EB',
+        'cyan-accent': '#06B6D4',
+        'violet-accent': '#9D76F8',
+        'benefit': '#10B981',
+        'cost': '#FB7185',
+        'warning': '#F59E0B',
+        'light-primary': '#0A1128',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#141A32',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#00687A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ACEDFF',
+        'light-on-tertiary-container': '#001F26',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6FB',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E8EEF7',
+        'light-surface-container-high': '#DCE4F0',
+        'light-surface-container-highest': '#CFD9E8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#BFC5E4',
+        'light-shadow': '#0A1128',
+        'light-scrim': '#000000',
+        'dark-primary': '#BFC5E4',
+        'dark-on-primary': '#141A32',
+        'dark-primary-container': '#141A32',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#618BFF',
+        'dark-on-secondary': '#00174B',
+        'dark-secondary-container': '#003EA8',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#4CD7F6',
+        'dark-on-tertiary': '#001F26',
+        'dark-tertiary-container': '#003640',
+        'dark-on-tertiary-container': '#ACEDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#070B19',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0A1128',
+        'dark-surface-dim': '#060914',
+        'dark-surface-bright': '#1E294B',
+        'dark-surface-container-lowest': '#080D1F',
+        'dark-surface-container-low': '#0F1733',
+        'dark-surface-container': '#141E40',
+        'dark-surface-container-high': '#1B264F',
+        'dark-surface-container-highest': '#243161',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#1E294B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#26335D',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '280ms',
+        'surface-enter': '350ms',
+        'ambient-float': '6000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+        'ambient-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'ambient-float': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters:[{left:&#39;$$&#39;,right:&#39;$$&#39;,display:true},{left:&#39;$&#39;,right:&#39;$&#39;,display:false}]});"></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-cyan-accent/30">
+  <div class="relative min-h-screen flex overflow-x-hidden">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="absolute -top-32 left-1/4 w-96 h-96 rounded-full bg-electric/15 blur-3xl"></div>
+      <div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-violet-accent/15 blur-3xl"></div>
+    </div>
+
+    <!-- Collapsible Sidebar (Shell Parity) -->
+    <aside id="app-sidebar" class="relative z-20 hidden lg:flex flex-col w-64 shrink-0 min-h-screen bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 backdrop-blur-xl border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-md justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-2 py-1">
+          <div class="w-10 h-10 rounded-DEFAULT bg-electric flex items-center justify-center shadow-lg shadow-electric/30 shrink-0">
+            <span class="material-symbols-outlined text-light-on-primary text-title-lg" aria-hidden="true">deployed_code</span>
+          </div>
+          <div class="min-w-0">
+            <span data-design-text-token="title-md" class="block font-headline text-title-md font-bold text-light-on-surface dark:text-dark-on-surface leading-tight">Entropy-TOPSIS</span>
+            <span data-design-text-token="body-sm" class="block font-mono text-body-sm text-cyan-accent">Calculator v2.4</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navigasi Utama" class="flex flex-col gap-1.5">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">space_dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../input-data/InputData.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_edit</span>
+            <span data-design-text-token="label-lg">Input Data</span>
+          </a>
+          <a href="../entropy-calculation/EntropyCalculation.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">functions</span>
+            <span data-design-text-token="label-lg">Entropy</span>
+          </a>
+          <a href="../topsis-calculation/TopsisCalculation.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">TOPSIS</span>
+          </a>
+          <a href="../results-ranking/ResultsRanking.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">leaderboard</span>
+            <span data-design-text-token="label-lg">Results</span>
+          </a>
+          <a href="../guide-about/GuideAbout.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-DEFAULT bg-electric/15 border border-electric/40 text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-cyan-accent text-title-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Guide</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-2 mb-1">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Engine Ready" class="inline-block w-2.5 h-2.5 rounded-full bg-benefit"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">MCDM Engine Siap</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Siap terhubung ke API FastAPI.</p>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="relative z-10 flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-lowest/80 backdrop-blur-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Entropy-TOPSIS Calculator</span>
+            <span class="material-symbols-outlined text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-cyan-accent">Guide</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-dataset" data-component-type="badge" data-component-variant="status" role="status" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-accent/15 border border-cyan-accent/40 text-cyan-accent">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">dataset</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Dataset: Evaluasi Server Cloud</span>
+          </span>
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ubah tema gelap atau terang" class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:border-cyan-accent hover:text-cyan-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+            <span id="theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-5xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Panduan &amp; Metodologi Matematis</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+            Memahami bagaimana metode pembobotan objektif Shannon Entropy berintegrasi dengan metode perankingan TOPSIS.
+          </p>
+        </div>
+
+        <!-- Method Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-cyan-accent">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">functions</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Apa itu Metode Entropy?</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Diadaptasi dari teori informasi Claude Shannon, metode Entropy mengukur tingkat keragaman (dispersi) nilai suatu kriteria di seluruh alternatif. Semakin besar variasi nilai pada sebuah kriteria, semakin kecil entropinya ($E_j$), sehingga bobot objektifnya ($W_j$) semakin tinggi.
+            </p>
+            <div class="p-3 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container-lowest font-mono text-body-sm text-center">
+              $$E_j = -\frac{1}{\ln(m)} \sum_{i=1}^{m} P_{ij}\ln(P_{ij})$$
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-violet-accent">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Apa itu Metode TOPSIS?</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <em>Technique for Order of Preference by Similarity to Ideal Solution</em> memilih alternatif terbaik yang memiliki jarak Euclidean terpendek menuju Solusi Ideal Positif ($A^+$) dan jarak terjauh dari Solusi Ideal Negatif ($A^-$).
+            </p>
+            <div class="p-3 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container-lowest font-mono text-body-sm text-center">
+              $$V_i = \frac{D_i^-}{D_i^+ + D_i^-}, \quad 0 \le V_i \le 1$$
+            </div>
+          </article>
+        </section>
+
+        <!-- How They Work Together & Step-by-step -->
+        <section class="p-gutter-lg rounded-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Cara Menggunakan Kalkulator</h2>
+          <div class="flex flex-col gap-3">
+            <details open class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high/50 border border-light-outline-variant dark:border-dark-outline-variant">
+              <summary class="font-label text-label-lg cursor-pointer text-light-on-surface dark:text-dark-on-surface">1. Susun Matriks Keputusan di Halaman Input Data</summary>
+              <p class="mt-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Tambahkan alternatif dan kriteria sesuai kebutuhan. Pilih tipe <strong>Benefit</strong> untuk kriteria yang ingin dimaksimalkan (mis. throughput, kualitas) atau <strong>Cost</strong> untuk kriteria yang ingin diminimalkan (mis. biaya, latensi). Pastikan seluruh nilai numerik bernilai positif (&gt; 0).
+              </p>
+            </details>
+            <details class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high/50 border border-light-outline-variant dark:border-dark-outline-variant">
+              <summary class="font-label text-label-lg cursor-pointer text-light-on-surface dark:text-dark-on-surface">2. Inspeksi Bobot Objektif di Halaman Entropy</summary>
+              <p class="mt-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Tinjau matriks proporsi ($P_{ij}$), matriks logaritma, nilai entropi ($E_j$), derajat dispersi ($D_j$), dan bobot akhir ($W_j$) yang jumlah totalnya selalu sama dengan 1.0000.
+              </p>
+            </details>
+            <details class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high/50 border border-light-outline-variant dark:border-dark-outline-variant">
+              <summary class="font-label text-label-lg cursor-pointer text-light-on-surface dark:text-dark-on-surface">3. Evaluasi Jarak Ideal di Halaman TOPSIS &amp; Results</summary>
+              <p class="mt-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Bobot $W_j$ otomatis diteruskan ke matriks terbobot TOPSIS ($Y_{ij}$) untuk mencari solusi ideal $A^+/A^-$, jarak Euclidean $D^+/D^-$, hingga menghasilkan peringkat akhir di halaman Results.
+              </p>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      try {
+        if (localStorage.getItem('et-theme') === 'light') {
+          html.classList.remove('dark');
+          if (themeIcon) themeIcon.textContent = 'dark_mode';
+        }
+      } catch (e) {}
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const isDark = html.classList.toggle('dark');
+          if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+          try { localStorage.setItem('et-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Entropy-TOPSIS Calculator",
+  "description": "Platform kalkulator matematis Entropy-TOPSIS untuk menghitung bobot kriteria secara objektif dari entropi informasi dan menentukan peringkat alternatif terbaik.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
